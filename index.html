@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>City Insights · An air quality forecast for four Kenyan cities</title>
+  <meta name="description" content="Explore 1,344 synthetic hourly readings and compare next-hour PM2.5 forecasts with a simple baseline in four Kenyan cities.">
+  <link rel="stylesheet" href="web/city.css">
+  <script defer src="web/city.js"></script>
+</head>
+<body>
+<header class="wrap"><nav>
+  <a href="./" class="word"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27V15h5v12zm10 0V4h5v23zm10 0V10h5v17z" fill="currentColor"/><circle cx="25.5" cy="4" r="3" fill="#e46b40"/></svg>City Insights</a>
+  <a class="portfolio" href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a>
+  <a href="https://github.com/AderoVick/city-insights-platform">Source code ↗</a>
+</nav>
+<section class="mast"><div><div class="kicker">KENYA &nbsp; / &nbsp; SIMULATED DATA</div>
+<h1>Air &amp; mobility</h1><p>Four cities. Two weeks of hourly readings.<br>How well can we predict the next hour?</p></div>
+<img src="web/skyline.svg" alt="" width="640" height="205"></section>
+</header>
+<main class="wrap">
+<div id="loading" role="status">Loading hourly readings…</div>
+<div id="dashboard" hidden>
+<section class="bar">
+<div class="tabs" aria-label="Analysis"><button aria-pressed="true" id="history">City trends</button><button aria-pressed="false" id="test">Forecast check</button></div>
+<label>City <select id="city" aria-label="City"></select></label>
+<label id="rangeLabel">Period <select id="range" aria-label="Period"><option value="14">All 14 days</option><option value="7">Last week</option><option value="3">Last 72 hours</option><option value="1">Last 24 hours</option></select></label>
+</section>
+<section class="stats" id="stats" aria-live="polite"></section>
+<section class="chart-panel">
+<div class="chart-head"><div><h2 id="title"></h2><p id="caption"></p></div>
+<label id="metricLabel"><span class="visually-hidden">Measure</span><select id="metric" aria-label="Measure"></select></label>
+<a id="csv" class="csv" download>Download CSV ↓</a></div>
+<div id="legend"></div>
+<div id="chart" tabindex="0" role="group" aria-label="Hourly readings. Use left and right arrow keys to inspect the chart."></div>
+<div class="detail" id="point" aria-live="polite"></div>
+</section>
+<section class="below"><div><div class="kicker" id="context"></div><h2 id="headline"></h2><p id="note"></p></div>
+<div><h2>Across the four cities</h2><div class="scroll"><table id="comparison"></table></div></div></section>
+<details><summary>How the forecast works</summary><p>A random forest learns from the first eleven days of synthetic readings. Each row uses only information available at forecast time. For 12–14 January, it predicts the next hour using the latest observed readings. There are 72 forecasts per city.</p>
+<p>The benchmark repeats the latest recorded PM₂.₅ reading. Mean absolute error (MAE) is the average distance between predictions and observations in µg/m³. Smaller errors are better. These results describe a short simulation and cannot establish real-world air quality or safety.</p>
+<a href="web/holdout.csv">All 288 forecast rows ↓</a> &nbsp; <a href="data/raw/city_timeseries.csv">Original observations ↓</a></details>
+<details><summary>View hourly data</summary><div class="scroll rows"><table id="raw"></table></div></details>
+</div></main>
+<footer class="wrap"><a href="https://aderovick.github.io/">Victor Odhiambo Adero ↗</a> <span>City Insights &nbsp; / &nbsp; Synthetic study</span></footer>
+</body></html>

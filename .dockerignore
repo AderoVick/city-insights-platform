@@ -1,0 +1,9 @@
+*
+!src/
+!src/**
+!data/
+!data/raw/
+!data/raw/city_timeseries.csv
+!requirements.txt
+**/__pycache__/
+**/*.pyc
